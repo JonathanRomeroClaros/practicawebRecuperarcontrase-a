@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Proyecto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .main-card { border: none; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .list-group-item { border-left: 4px solid #0d6efd; margin-bottom: 5px; border-radius: 5px !important; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-primary mb-5 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Mi App Django</a>
+            <div class="d-flex align-items-center">
+                {% if request.user.is_authenticated %}
+                    <span class="text-white me-3">Bienvenido, <strong>{{ request.user.username }}</strong></span>
+                    <form action="{% url 'logout' %}" method="post" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm">Cerrar Sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-light btn-sm">Iniciar Sesión</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card main-card p-4 mb-4 bg-white">
+                    <div class="card-body">
+                        <h1 class="display-5 fw-bold text-primary mb-4">Hola Mundo</h1>
+
+                        <div class="row mb-4">
+                            <div class="col-sm-6">
+                                <p class="text-muted mb-1">Nombre del Usuario</p>
+                                <h4 class="fw-semibold">{{ name }}</h4>
+                            </div>
+                            <div class="col-sm-6">
+                                <p class="text-muted mb-1">Edad Registrada</p>
+                                <h4 class="fw-semibold">{{ age }} años</h4>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info border-0 shadow-sm">
+                            <h6 class="alert-heading fw-bold">Mensaje del sistema:</h6>
+                            <p class="mb-0">{{ message }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card main-card p-4 bg-white">
+                    <h5 class="fw-bold mb-3">Lista de Ejemplo</h5>
+                    <ul class="list-group list-group-flush">
+                        {% for item in example_list %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Elemento del proceso
+                                <span class="badge bg-primary rounded-pill">{{ item }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
